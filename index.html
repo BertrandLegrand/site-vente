@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#C84B31" />
+  <meta name="description" content="Pacssa Food — Saveurs authentiques du Cameroun au cœur de Yaoundé. Plats traditionnels, ambiance chaleureuse et réservation en ligne." />
+  <title>Pacssa Food — Saveurs authentiques du Cameroun · Yaoundé</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Favicon emoji -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%97%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <div class="preloader__mark">
+        <span class="preloader__letter">P</span>
+        <span class="preloader__letter">a</span>
+        <span class="preloader__letter">c</span>
+        <span class="preloader__letter">s</span>
+        <span class="preloader__letter">s</span>
+        <span class="preloader__letter">a</span>
+      </div>
+      <div class="preloader__bar"><span class="preloader__bar-fill" id="preloaderBar"></span></div>
+      <p class="preloader__caption">Préparer les saveurs…</p>
+    </div>
+    <svg class="preloader__pattern" viewBox="0 0 200 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id="kente" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect width="40" height="40" fill="transparent"/>
+          <path d="M0 20 L10 10 L20 20 L30 10 L40 20" stroke="#C84B31" stroke-width="1.5" fill="none"/>
+          <path d="M0 30 L10 20 L20 30 L30 20 L40 30" stroke="#F2A93B" stroke-width="1.5" fill="none"/>
+          <circle cx="20" cy="10" r="2" fill="#2D5016"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#kente)"/>
+    </svg>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo" aria-label="Pacssa Food accueil">
+        <span class="nav__logo-mark">P</span>
+        <span class="nav__logo-text">Pacssa <em>Food</em></span>
+      </a>
+
+      <nav class="nav__menu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#about" data-link>Histoire</a></li>
+          <li><a href="#menu" data-link>Carte</a></li>
+          <li><a href="#specialties" data-link>Spécialités</a></li>
+          <li><a href="#gallery" data-link>Galerie</a></li>
+          <li><a href="#testimonials" data-link>Avis</a></li>
+          <li><a href="#contact" data-link>Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="#reservation" class="nav__cta magnetic">
+        <span>Réserver</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <button class="nav__burger" id="navBurger" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__bg" id="heroBg">
+        <div class="hero__bg-image" style="background-image:url('assets/images/Ndole.webp')"></div>
+        <div class="hero__overlay"></div>
+      </div>
+
+      <!-- Floating shapes -->
+      <div class="hero__shapes" aria-hidden="true">
+        <span class="shape shape--1"></span>
+        <span class="shape shape--2"></span>
+        <span class="shape shape--3"></span>
+        <span class="shape shape--4"></span>
+        <span class="shape shape--5"></span>
+      </div>
+
+      <!-- Kente-inspired decorative band -->
+      <svg class="hero__band" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="bandGrad" x1="0" x2="1">
+            <stop offset="0" stop-color="#C84B31"/>
+            <stop offset="0.5" stop-color="#F2A93B"/>
+            <stop offset="1" stop-color="#2D5016"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0 Z" fill="url(#bandGrad)"/>
+        <path d="M0 40 Q150 10 300 40 T600 40 T900 40 T1200 40" stroke="#FFF8E7" stroke-width="1.5" fill="none" opacity="0.6"/>
+      </svg>
+
+      <div class="hero__content">
+        <span class="hero__eyebrow"><span class="dot"></span> Yaoundé · Cameroun</span>
+        <h1 class="hero__title">
+          <span class="line"><span>Saveurs</span></span>
+          <span class="line"><span><em>authentiques</em></span></span>
+          <span class="line"><span>du Cameroun</span></span>
+        </h1>
+        <p class="hero__lead">Une cuisine de terroir, des plats mitonnés comme à la maison, et l'élégance d'une table contemporaine au cœur de Yaoundé.</p>
+        <div class="hero__actions">
+          <a href="#reservation" class="btn btn--primary magnetic">
+            <span>Réserver une table</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#menu" class="btn btn--ghost magnetic">
+            <span>Découvrir la carte</span>
+          </a>
+        </div>
+
+        <div class="hero__meta">
+          <div class="hero__meta-item">
+            <strong>4.9</strong>
+            <div class="stars" aria-label="Note 4.9 sur 5">★★★★★</div>
+            <small>2 400+ avis</small>
+          </div>
+          <div class="hero__meta-item">
+            <strong>+15</strong>
+            <small>années d'expérience</small>
+          </div>
+          <div class="hero__meta-item">
+            <strong>Ouvert</strong>
+            <small>11h30 — 23h30</small>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Défiler vers le bas">
+        <span></span>
+        <small>Faites défiler</small>
+      </a>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section about" id="about">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__kicker">Notre histoire</span>
+          <h2 class="section__title">
+            <span class="word"><span>Une</span></span>
+            <span class="word"><span><em>table</em></span></span>
+            <span class="word"><span>qui</span></span>
+            <span class="word"><span>raconte</span></span>
+            <span class="word"><span>le</span></span>
+            <span class="word"><span>Cameroun</span></span>
+          </h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__media" data-reveal>
+            <div class="about__media-img about__media-img--1" style="background-image:url('https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=1200&q=80')"></div>
+            <div class="about__media-img about__media-img--2" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80')"></div>
+            <div class="about__seal" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs>
+                  <path id="circle" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0"/>
+                </defs>
+                <text font-family="Playfair Display" font-size="13" fill="#C84B31" letter-spacing="4">
+                  <textPath href="#circle">PACSSA FOOD · SAVEURS AUTHENTIQUES · DEPUIS 2009 · </textPath>
+                </text>
+                <circle cx="100" cy="100" r="55" fill="none" stroke="#C84B31" stroke-width="1"/>
+                <text x="100" y="98" text-anchor="middle" font-family="Playfair Display" font-size="22" fill="#1A1A1A" font-style="italic">Est.</text>
+                <text x="100" y="118" text-anchor="middle" font-family="Playfair Display" font-size="22" fill="#C84B31">2009</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="about__text">
+            <p class="about__lead">
+              <span class="reveal-word">Pacssa</span> <span class="reveal-word">Food</span> <span class="reveal-word">est</span> <span class="reveal-word">née</span> <span class="reveal-word">à</span> <span class="reveal-word">Yaoundé</span> <span class="reveal-word">d'une</span> <span class="reveal-word">envie</span> <span class="reveal-word">simple</span> <span class="reveal-word">:</span> <span class="reveal-word">faire</span> <span class="reveal-word">de</span> <span class="reveal-word">la</span> <span class="reveal-word">cuisine</span> <span class="reveal-word">camerounaise</span> <span class="reveal-word">une</span> <span class="reveal-word">expérience.</span>
+            </p>
+            <p class="about__body">
+              Chaque plat est pensé comme un hommage aux produits du terroir — ndolè cueilli à la main, plantain muri sur pied, poisson frais de la côte — et revisité avec l'élégance d'une table contemporaine. Une cuisine qui fait dialoguer les générations et les régions, autour d'un feu, d'une sauce, d'un souvenir.
+            </p>
+            <p class="about__signature">— <em>Pacssa Eyenga</em>, Fondatrice</p>
+
+            <div class="about__stats">
+              <div class="stat" data-counter>
+                <strong><span data-count="15">0</span>+</strong>
+                <small>années d'expérience</small>
+              </div>
+              <div class="stat" data-counter>
+                <strong><span data-count="85">0</span></strong>
+                <small>plats signatures</small>
+              </div>
+              <div class="stat" data-counter>
+                <strong><span data-count="2400">0</span>+</strong>
+                <small>clients comblés</small>
+              </div>
+              <div class="stat" data-counter>
+                <strong><span data-count="4">0</span>.9</strong>
+                <small>note moyenne</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <span class="section__kicker">La carte</span>
+          <h2 class="section__title">Plats <em>traditionnels</em>, gestes <em>modernes</em></h2>
+          <p class="section__lead">Filtrez par catégorie et découvrez nos classiques, des entrées aux desserts, en passant par les boissons locales.</p>
+        </div>
+
+        <div class="menu__filters" role="tablist" aria-label="Filtres du menu">
+          <button class="chip is-active" data-filter="all" role="tab" aria-selected="true">Tout <span class="chip__count" data-count-all></span></button>
+          <button class="chip" data-filter="main" role="tab" aria-selected="false">Plats Principaux</button>
+          <button class="chip" data-filter="starter" role="tab" aria-selected="false">Entrées</button>
+          <button class="chip" data-filter="dessert" role="tab" aria-selected="false">Desserts</button>
+          <button class="chip" data-filter="drink" role="tab" aria-selected="false">Boissons</button>
+        </div>
+
+        <div class="menu__grid" id="menuGrid">
+          <!-- Cards injected from JS for maintainability -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SPECIALTIES -->
+    <section class="section specialties" id="specialties">
+      <div class="specialties__head container">
+        <span class="section__kicker">Signatures</span>
+        <h2 class="section__title">Nos <em>incontournables</em></h2>
+        <p class="section__lead">Trois plats qui racontent le Cameroun — à découvrir absolument lors de votre première visite.</p>
+      </div>
+
+      <div class="specialties__rail" id="specialtiesRail">
+        <article class="spec-card">
+          <div class="spec-card__media" style="background-image:url('https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=1400&q=80')">
+            <span class="spec-card__badge">Signature</span>
+          </div>
+          <div class="spec-card__body">
+            <span class="spec-card__cat">Plat principal</span>
+            <h3>Poulet DG</h3>
+            <p>Poulet fermier sauté au plantain mûr, légumes croquants et sauce maison — la rencontre explosive entre la tradition et l'élégance.</p>
+            <div class="spec-card__foot">
+              <strong>8 500 FCFA</strong>
+              <span>★ 4.9</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="spec-card">
+          <div class="spec-card__media" style="background-image:url('assets/images/Ndole.webp')">
+            <span class="spec-card__badge">Phare</span>
+          </div>
+          <div class="spec-card__body">
+            <span class="spec-card__cat">Plat traditionnel</span>
+            <h3>Ndolè</h3>
+            <p>Feuilles de ndolè mijotées à l'arachide, accompagnées de viande boucanée et de plantain frit — le goût du Cameroun profond.</p>
+            <div class="spec-card__foot">
+              <strong>6 500 FCFA</strong>
+              <span>★ 4.8</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="spec-card">
+          <div class="spec-card__media" style="background-image:url('assets/images/sanga.jfif')">
+            <span class="spec-card__badge">Incontournable</span>
+          </div>
+          <div class="spec-card__body">
+            <span class="spec-card__cat">Plat principal</span>
+            <h3>Sanga — Sauce Graine</h3>
+            <p>Sauce onctueuse à base de graines de palme, accompagnée de riz parfumé, poisson fumé et légumes du marché.</p>
+            <div class="spec-card__foot">
+              <strong>7 200 FCFA</strong>
+              <span>★ 4.9</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="spec-card">
+          <div class="spec-card__media" style="background-image:url('https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=1400&q=80')">
+            <span class="spec-card__badge">Végétal</span>
+          </div>
+          <div class="spec-card__body">
+            <span class="spec-card__cat">Plat</span>
+            <h3>Eru Forestier</h3>
+            <p>Feuilles d'eru associées à la waterfufu, garnies de poisson fumé et de bœuf séché — un classique du Sud-Ouest.</p>
+            <div class="spec-card__foot">
+              <strong>6 800 FCFA</strong>
+              <span>★ 4.7</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="spec-card">
+          <div class="spec-card__media" style="background-image:url('assets/images/Koki revisité.jfif')">
+            <span class="spec-card__badge">Coup de cœur</span>
+          </div>
+          <div class="spec-card__body">
+            <span class="spec-card__cat">Dessert</span>
+            <h3>Koki revisité</h3>
+            <p>Notre interprétation du koki, onctueuse et délicate, servie tiède avec une sauce au miel de forêt et fruits exotiques.</p>
+            <div class="spec-card__foot">
+              <strong>3 500 FCFA</strong>
+              <span>★ 4.8</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery" id="gallery">
+      <div class="container">
+        <div class="section__head">
+          <span class="section__kicker">Galerie</span>
+          <h2 class="section__title">L'<em>ambiance</em>, les <em>saveurs</em>, les <em>sourires</em></h2>
+        </div>
+
+        <div class="gallery__grid" id="galleryGrid">
+          <a class="gallery__item gallery__item--tall" data-reveal style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80')">
+            <span class="gallery__caption">Salle principale · ambiance tamisée</span>
+          </a>
+          <a class="gallery__item" data-reveal style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80')">
+            <span class="gallery__caption">Table dressée · service du soir</span>
+          </a>
+          <a class="gallery__item" data-reveal style="background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80')">
+            <span class="gallery__caption">Bar & cocktails locaux</span>
+          </a>
+          <a class="gallery__item gallery__item--wide" data-reveal style="background-image:url('https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=1400&q=80')">
+            <span class="gallery__caption">Poulet DG · plat signature</span>
+          </a>
+          <a class="gallery__item" data-reveal style="background-image:url('assets/images/Ndole.webp')">
+            <span class="gallery__caption">Ndolè traditionnel</span>
+          </a>
+          <a class="gallery__item gallery__item--tall" data-reveal style="background-image:url('https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=900&q=80')">
+            <span class="gallery__caption">Chef en cuisine</span>
+          </a>
+          <a class="gallery__item" data-reveal style="background-image:url('assets/images/sanga.jfif')">
+            <span class="gallery__caption">Sauce graine maison</span>
+          </a>
+          <a class="gallery__item" data-reveal style="background-image:url('https://images.unsplash.com/photo-1551218372-a8789b81b253?auto=format&fit=crop&w=900&q=80')">
+            <span class="gallery__caption">Terrasse · soirée d'été</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section testimonials" id="testimonials">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <span class="section__kicker">Ils en parlent</span>
+          <h2 class="section__title">Paroles de <em>convives</em></h2>
+        </div>
+
+        <div class="testimonials__viewport">
+          <div class="testimonials__track" id="testimonialsTrack">
+            <figure class="t-card">
+              <div class="t-card__stars">★★★★★</div>
+              <blockquote>« Une parenthèse enchantée. Le ndolè est tout simplement le meilleur que j'ai goûté hors de ma grand-mère. Service attentionné, cadre raffiné. »</blockquote>
+              <figcaption>
+                <strong>Aïcha M.</strong>
+                <small>Yaoundé · décembre 2025</small>
+              </figcaption>
+            </figure>
+            <figure class="t-card">
+              <div class="t-card__stars">★★★★★</div>
+              <blockquote>« Le Poulet DG est une révélation. On sent le produit, le geste, l'amour du métier. Une vraie table camerounaise d'exception. »</blockquote>
+              <figcaption>
+                <strong>Jean-Pierre K.</strong>
+                <small>Douala · octobre 2025</small>
+              </figcaption>
+            </figure>
+            <figure class="t-card">
+              <div class="t-card__stars">★★★★★</div>
+              <blockquote>« Nous y sommes allés pour un dîner d'affaires : tout était parfait, du cocktail au dessert. L'équipe est d'une grande finesse. »</blockquote>
+              <figcaption>
+                <strong>Sandra L.</strong>
+                <small>Paris · août 2025</small>
+              </figcaption>
+            </figure>
+            <figure class="t-card">
+              <div class="t-card__stars">★★★★★</div>
+              <blockquote>« Une cuisine qui raconte le Cameroun sans folklore. Élégante, précise, généreuse. À recommander sans hésiter. »</blockquote>
+              <figcaption>
+                <strong>Olivier B.</strong>
+                <small>Genève · juillet 2025</small>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="testimonials__controls">
+            <button class="t-btn" id="tPrev" aria-label="Avis précédent">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <div class="testimonials__dots" id="tDots" aria-hidden="true"></div>
+            <button class="t-btn" id="tNext" aria-label="Avis suivant">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVATION -->
+    <section class="section reservation" id="reservation">
+      <div class="container reservation__inner">
+        <div class="reservation__copy">
+          <span class="section__kicker">Réservation</span>
+          <h2 class="section__title">Réservez votre <em>table</em></h2>
+          <p>Une équipe vous répond en moins de 30 minutes. Pour les groupes de plus de 10 personnes, contactez-nous directement par téléphone.</p>
+          <ul class="reservation__list">
+            <li><span class="dot"></span> Confirmation rapide par email & SMS</li>
+            <li><span class="dot"></span> Annulation gratuite jusqu'à 12h avant</li>
+            <li><span class="dot"></span> Menu découverte sur demande</li>
+          </ul>
+        </div>
+
+        <form class="reservation__form" id="reservationForm" novalidate>
+          <div class="field">
+            <label for="r-name">Nom complet</label>
+            <input id="r-name" name="name" type="text" placeholder="Votre nom" required />
+            <small class="field__error" data-error-for="name"></small>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="r-date">Date</label>
+              <input id="r-date" name="date" type="date" required />
+              <small class="field__error" data-error-for="date"></small>
+            </div>
+            <div class="field">
+              <label for="r-time">Heure</label>
+              <input id="r-time" name="time" type="time" min="11:30" max="23:00" required />
+              <small class="field__error" data-error-for="time"></small>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="r-guests">Convives</label>
+              <select id="r-guests" name="guests" required>
+                <option value="">Sélectionner</option>
+                <option>1 personne</option>
+                <option>2 personnes</option>
+                <option>3 personnes</option>
+                <option>4 personnes</option>
+                <option>5 personnes</option>
+                <option>6+ personnes</option>
+              </select>
+              <small class="field__error" data-error-for="guests"></small>
+            </div>
+            <div class="field">
+              <label for="r-phone">Téléphone</label>
+              <input id="r-phone" name="phone" type="tel" placeholder="+237 698 80 18 00" required />
+              <small class="field__error" data-error-for="phone"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="r-email">Email</label>
+            <input id="r-email" name="email" type="email" placeholder="vous@exemple.com" required />
+            <small class="field__error" data-error-for="email"></small>
+          </div>
+          <div class="field">
+            <label for="r-note">Note (optionnel)</label>
+            <textarea id="r-note" name="note" rows="3" placeholder="Allergies, occasion spéciale, demandes..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block magnetic">
+            <span>Confirmer la réservation</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="reservation__success" id="reservationSuccess" hidden>
+            Merci ! Votre demande a bien été enregistrée. Nous vous confirmons votre table par email dans quelques minutes.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container contact__inner">
+        <div class="contact__info">
+          <span class="section__kicker">Contact</span>
+          <h2 class="section__title">Nous <em>trouver</em></h2>
+          <div class="contact__items">
+            <div class="contact__item">
+              <h4>Adresse</h4>
+              <p>Rue de l'Indépendance<br/>Quartier Bastos, Yaoundé<br/>Cameroun</p>
+            </div>
+            <div class="contact__item">
+              <h4>Téléphone</h4>
+              <p><a href="tel:+237698801800">+237 6 98 80 18 00</a></p>
+            </div>
+            <div class="contact__item">
+              <h4>Email</h4>
+              <p><a href="mailto:contact@pacssafood.cm">contact@pacssafood.cm</a><br/><a href="mailto:reservation@pacssafood.cm">reservation@pacssafood.cm</a></p>
+            </div>
+            <div class="contact__item">
+              <h4>Ouverture</h4>
+              <p>Lundi — Samedi · 11h30 — 23h30<br/>Dimanche · 12h00 — 22h00</p>
+            </div>
+          </div>
+          <div class="contact__social">
+            <a href="#" aria-label="Instagram" class="magnetic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="magnetic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.5 1.6-1.5h1.7V3.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V13h2.7v8h3.1z"/></svg>
+            </a>
+            <a href="#" aria-label="TikTok" class="magnetic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 3c.4 2.6 2.1 4.4 4.5 4.7v3.1c-1.7 0-3.2-.5-4.5-1.4V16a5 5 0 1 1-5-5c.3 0 .6 0 .9.1v3.2a2 2 0 1 0 1.1 1.8V3H16z"/></svg>
+            </a>
+            <a href="#" aria-label="WhatsApp" class="magnetic">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 3a9 9 0 0 0-7.7 13.7L3 21l4.4-1.2A9 9 0 1 0 12 3zm5.1 12.6c-.2.6-1.2 1.1-1.7 1.2-.5.1-1 .1-3.3-.7-2.8-1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5c-.1.2-.3.4-.1.6.2.3.8 1.3 1.8 2.1 1.2 1.1 2.3 1.5 2.6 1.6.3.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.3.1.2.1.7-.1 1.3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact__map" aria-label="Carte de localisation de Pacssa Food">
+          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" class="contact__map-svg">
+            <defs>
+              <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M40 0H0V40" fill="none" stroke="#2D5016" stroke-width="0.5" opacity="0.15"/>
+              </pattern>
+              <radialGradient id="mapGrad" cx="0.5" cy="0.5">
+                <stop offset="0" stop-color="#FFF8E7"/>
+                <stop offset="1" stop-color="#F2E7C9"/>
+              </radialGradient>
+            </defs>
+            <rect width="600" height="400" fill="url(#mapGrad)"/>
+            <rect width="600" height="400" fill="url(#mapGrid)"/>
+            <path d="M50 200 Q200 100 350 180 T580 220" stroke="#2D5016" stroke-width="3" fill="none" opacity="0.6"/>
+            <path d="M100 320 Q250 280 400 320 T580 340" stroke="#C84B31" stroke-width="2" fill="none" opacity="0.5"/>
+            <circle cx="300" cy="200" r="8" fill="#C84B31"/>
+            <circle cx="300" cy="200" r="20" fill="none" stroke="#C84B31" stroke-width="2" opacity="0.4">
+              <animate attributeName="r" from="20" to="60" dur="2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" from="0.4" to="0" dur="2s" repeatCount="indefinite"/>
+            </circle>
+            <text x="300" y="170" text-anchor="middle" font-family="Playfair Display" font-size="18" font-style="italic" fill="#1A1A1A">Pacssa Food</text>
+            <text x="300" y="245" text-anchor="middle" font-family="Inter" font-size="11" fill="#1A1A1A" opacity="0.6">Yaoundé · Bastos</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">Pacssa <em>Food</em></span>
+        <p>Saveurs authentiques du Cameroun, au cœur de Yaoundé. Une cuisine de mémoire et d'élégance.</p>
+      </div>
+
+      <div class="footer__col">
+        <h5>Visiter</h5>
+        <ul>
+          <li><a href="#about">Notre histoire</a></li>
+          <li><a href="#menu">La carte</a></li>
+          <li><a href="#specialties">Spécialités</a></li>
+          <li><a href="#gallery">Galerie</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h5>Réservation</h5>
+        <ul>
+          <li><a href="#reservation">Réserver une table</a></li>
+          <li><a href="#contact">Privatisation</a></li>
+          <li><a href="#contact">Événements</a></li>
+          <li><a href="#contact">Contact presse</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col footer__news">
+        <h5>Newsletter</h5>
+        <p>Recevez nos actualités et invitations.</p>
+        <form class="footer__form" id="newsletterForm">
+          <input type="email" placeholder="Votre email" aria-label="Email newsletter" required />
+          <button type="submit" class="magnetic" aria-label="S'inscrire">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <p class="footer__news-msg" id="newsletterMsg" hidden>Merci ! Vous êtes inscrit.</p>
+      </div>
+    </div>
+
+    <div class="footer__bottom container">
+      <small>© 2026 Pacssa Food · Yaoundé, Cameroun. Tous droits réservés.</small>
+      <small>Conçu avec passion · <a href="#hero">Pacssa Food</a></small>
+    </div>
+
+    <svg class="footer__pattern" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40 Q150 0 300 40 T600 40 T900 40 T1200 40 V80 H0 Z" fill="#1A1A1A"/>
+    </svg>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
